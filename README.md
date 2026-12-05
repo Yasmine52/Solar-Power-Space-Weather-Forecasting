@@ -175,7 +175,7 @@ This project raises several interesting questions:
 
 ## Author
 
-**Yasmine Ibrahem Mohamed**
+**Yasmine I. Mohamed**
 
 Computer Science Student | Data Science & AI
 
