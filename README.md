@@ -156,14 +156,6 @@ Satellite-Solar-SpaceWeather-Analytics/
 
 *Note: The dataset files are illustrative placeholders in this structure. Actual dataset availability and paths should be configured before running the notebook.*
 
-## Getting Started
-
-1. Clone the repository.
-2. Install the required libraries.
-3. Obtain the two datasets and configure their paths.
-4. Open the notebook using Jupyter Notebook or Google Colab.
-5. Run the cells sequentially.
-
 ## Further Research
 
 This project raises several interesting questions:
