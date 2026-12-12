@@ -1,15 +1,35 @@
+# Python
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
-*.egg-info/
+*$py.class
+.Python
+
+# Virtual Environments
 .venv/
 venv/
+env/
+ENV/
 
-# Large data files
-*.csv
-*.parquet
-*.h5
-*.fits
+# Jupyter Notebook
+.ipynb_checkpoints/
 
-Thumbs.db
+# Generated Outputs
+figures/
+outputs/
+
+# Raw Datasets
+RAW_Satellite_Power_Panel1_Panel2_May2024.csv
+All_spaceweather_5M.xlsx
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# IDE Settings
+.vscode/
+.idea/
+
+# Operating System Files
 .DS_Store
+Thumbs.db
