@@ -1,178 +1,192 @@
 # Satellite Solar Power & Space Weather Analytics
 
-### An End-to-End Data Analytics and Machine Learning Project for Satellite Power Forecasting
+A data analysis and forecasting project that investigates satellite solar-array power generation in relation to space weather conditions.
 
-## Overview
-
-How accurately can we predict a satellite's solar power generation using historical power measurements and space weather conditions?
-
-This project explores satellite solar power behavior through data analysis, time-series feature engineering, and machine learning.
-
-Using satellite power measurements alongside GOES space weather observations, the project investigates forecasting performance, evaluates the contribution of space weather variables, and analyzes prediction errors during sudden power transitions.
-
-Rather than focusing solely on prediction accuracy, the project also examines model generalization, computational efficiency, and the practical limitations of forecasting satellite power generation.
+The project integrates satellite telemetry and space weather observations to analyze orbital power patterns, develop forecasting models, and investigate the potential impact of geomagnetic and solar-proton activity on solar-array output.
 
 ## Project Objectives
 
-- Analyze satellite solar power generation patterns.
+- Analyze and clean satellite solar-panel telemetry data.
 - Integrate satellite power measurements with space weather observations.
-- Clean and preprocess time-series datasets.
-- Engineer temporal, lag, and rolling statistical features.
-- Build and compare multiple regression models.
-- Investigate the predictive contribution of space weather variables.
-- Analyze model performance during stable and transition periods.
+- Identify the satellite's approximately 90-minute orbital cycle.
+- Analyze sunlit, eclipse, and orbital transition phases.
+- Develop machine learning models to forecast solar-array power generation.
+- Compare forecasting models across multiple prediction horizons.
+- Investigate relationships between space weather conditions and satellite power output.
+- Evaluate model performance using time-aware validation and statistical testing.
 
 ## Datasets
 
-The project combines two datasets:
+The project uses two main datasets:
 
-**1. Satellite Power Measurements**
-- Panel 1 and Panel 2 power measurements.
-- Voltage and current readings.
-- Total solar power generation.
-- Timestamp-based observations.
+| Dataset | Description | Sampling Interval |
+|---|---|---|
+| Satellite Power Dataset | Solar Panel 1 and Panel 2 telemetry, including voltage, current, and power measurements. | 1 minute |
+| Space Weather Dataset | GOES particle flux, solar wind, interplanetary magnetic field, and geomagnetic indices. | 5 minutes |
 
-**2. GOES Space Weather Data**
-- Proton flux measurements.
-- Electron flux measurements.
-- Solar wind speed.
-- Geomagnetic activity indicators (SYM-H).
+### Input Files
 
-**Observation Period:** May 2024  
-**Temporal Resolution:** 5 minutes  
-**Total Observations:** 7,776 before feature engineering.
+- `RAW_Satellite_Power_Panel1_Panel2_May2024.csv`
+- `All_spaceweather_5M.xlsx`
+
+The space weather data is loaded from the `goess_part_flux_P5M` worksheet.
 
 ## Project Workflow
 
-1. **Data Acquisition & Exploration**
-   - Load and inspect both datasets.
-   - Examine data types, missing values, and temporal coverage.
-   - Investigate invalid sentinel values.
+### 1. Data Understanding and Preprocessing
+- Dataset inspection and quality assessment.
+- Missing values and duplicate detection.
+- Invalid measurements and fill-value handling.
+- Timestamp processing and temporal alignment.
+- Resampling satellite telemetry to a common 5-minute frequency.
 
-2. **Data Wrangling**
-   - Convert timestamps to UTC.
-   - Remove duplicate observations.
-   - Align datasets on a common 5-minute timeline.
-   - Handle missing values and remove completely invalid columns.
+### 2. Exploratory Data Analysis
+- Solar-panel power generation analysis.
+- Voltage and current behavior.
+- Orbital periodicity investigation.
+- Sunlight and eclipse pattern analysis.
+- Space weather parameter exploration.
 
-3. **Feature Engineering**
-   - Cyclical time encoding using sine and cosine.
-   - Lag features.
-   - Rolling mean features.
-   - Temporal dependencies.
+### 3. Feature Engineering
+- Orbital phase features.
+- Solar-panel electrical features.
+- Historical power measurements.
+- Space weather indicators.
+- Time-dependent forecasting features.
 
-4. **Machine Learning**
-   - Chronological 80/20 train-test split.
-   - Ridge Regression.
-   - Random Forest Regressor.
-   - HistGradientBoosting Regressor.
+### 4. Machine Learning Models
 
-5. **Model Evaluation**
-   - Mean Absolute Error (MAE).
-   - Root Mean Squared Error (RMSE).
-   - R² Score.
-   - Training and execution time.
+The project compares several forecasting approaches:
 
-6. **Advanced Analysis**
-   - Feature importance analysis.
-   - Ablation study using TimeSeriesSplit.
-   - Actual vs. predicted analysis.
-   - Residual distribution analysis.
-   - Error analysis during sharp power transitions.
+- Persistence Baseline
+- Ridge Regression
+- HistGradientBoosting
+- Multi-Layer Perceptron (MLP)
 
-## Model Performance
+### 5. Forecasting Horizons
 
-| Model | MAE | RMSE | R² |
-|---|---:|---:|---:|
-| Ridge Regression | 0.7888 | 1.1909 | 0.6960 |
-| Random Forest | 0.0984 | 0.1793 | 0.9931 |
-| HistGradientBoosting | 0.1160 | 0.2046 | 0.9910 |
+The models predict total solar-array power at four different horizons:
 
-**Best predictive performance:** Random Forest.
+- 5 minutes
+- 15 minutes
+- 30 minutes
+- 60 minutes
 
-**Fastest among the two tree-based models:** HistGradientBoosting, with approximately 3.08 seconds compared to 39.90 seconds for Random Forest.
+### 6. Model Evaluation
 
-## Key Findings
+Model performance is assessed using:
 
-### 1. Space Weather Contribution
+- Rolling-origin cross-validation.
+- Chronological train/validation/test splitting.
+- An untouched hold-out period.
+- Forecasting error metrics.
+- Statistical significance testing.
+- Confidence intervals and permutation tests.
 
-The ablation study revealed an unexpected result:
+The final hold-out period is May 23–27, 2024.
 
-| Feature Configuration | Mean R² |
-|---|---:|
-| Time + Target Lags/Rolling | 0.9777 |
-| All Features (+ Space Weather) | 0.7613 |
+### 7. Statistical Analysis
 
-Adding space weather variables did not improve generalization in the evaluated temporal folds.
+The project investigates the relationship between space weather conditions and solar-array power generation using statistical analysis, effect sizes, confidence intervals, and multiple-testing corrections.
 
-This highlights the importance of feature selection and validating whether additional physical measurements provide meaningful predictive information.
-
-### 2. Stable vs. Transition Periods
-
-The error analysis revealed a significant difference between stable and rapidly changing power conditions.
-
-- **Stable periods MAE:** 0.0643 W
-- **Transition periods MAE:** 0.2413 W
-
-Approximately 19.2% of the test observations were classified as transition points.
-
-The model performs considerably better during stable periods, while sharp power changes remain more challenging.
-
-## Visualizations
-
-The notebook includes:
-- Actual vs. Predicted Solar Power.
-- Residual Analysis.
-- Model Performance Comparison.
-- Prediction Scatter Plot.
-- Residual Distribution.
-- Feature Importance.
-
-## Technologies & Libraries
+## Technologies Used
 
 - Python
-- Pandas
+- Jupyter Notebook
 - NumPy
+- Pandas
+- SciPy
+- Scikit-learn
 - Matplotlib
 - Seaborn
-- Scikit-learn
-- Google Colab
+- OpenPyXL
 
 ## Repository Structure
 
 ```text
-Satellite-Solar-SpaceWeather-Analytics/
+Satellite-Solar-Spaceweather-Analytics/
 │
-├── satellite_solar_spaceweather_analytics.ipynb
-├── data/
-│   ├── satellite_power_data.csv
-│   └── space_weather_data.xlsx
+├── satellite_solar_spaceweather_analytics_FINAL.ipynb
+├── README.md
+├── requirements.txt
+├── .gitignore
 │
-├── images/
-│   └── visualizations/
+├── figures/
 │
-└── README.md
+└── outputs/
 ```
 
-*Note: The dataset files are illustrative placeholders in this structure. Actual dataset availability and paths should be configured before running the notebook.*
+The `figures/` and `outputs/` directories are generated automatically when the notebook runs.
 
-## Further Research
+## Installation and Setup
 
-This project raises several interesting questions:
+### 1. Clone the Repository
 
-- How does forecasting error during satellite eclipses affect battery sizing and energy management?
-- Can orbital position and eclipse-related features improve predictions during sharp transitions?
-- Under what conditions do space weather measurements provide meaningful predictive value?
-- How can forecasting systems become more reliable across different orbital environments?
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd Satellite-Solar-Spaceweather-Analytics
+```
 
-## Author
+### 2. Create a Virtual Environment
 
-**Yasmine I. Mohamed**
+```bash
+python -m venv .venv
+```
 
-Computer Science Student | Data Science & AI
+Activate it:
 
-Interested in Data Science, Machine Learning, and intelligent systems.
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+**macOS / Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Prepare the Datasets
+
+Place the two required input files in the project directory or in the supported `data/` directory.
+
+### 5. Run the Notebook
+
+```bash
+jupyter lab
+```
+
+Open `satellite_solar_spaceweather_analytics_FINAL.ipynb` and run the cells sequentially.
+
+## Reproducibility
+
+The project uses:
+
+- Random seed: 42
+- Bootstrap resamples: 2,000
+- Lag-analysis permutations: 2,000
+- Time-aware validation to prevent temporal data leakage.
+
+The notebook also records runtime and package versions.
+
+## Notes
+
+The original datasets are not included in this repository and must be obtained separately.
+
+All analysis outputs, including plots and result tables, are generated during notebook execution.
 
 ---
+## Created by:
+Yasmine Ibrahem Mohamed, Salah Ahmed Abdelsabour
 
-*Exploring the intersection of satellite energy systems, space weather, and predictive analytics.*
+
+**Project:** Satellite Solar Power & Space Weather Analytics
+
+**Focus:** Data Science, Machine Learning, Time-Series Forecasting, and Space Weather Analytics.
