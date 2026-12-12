@@ -297,65 +297,6 @@ The `outputs/` directory contains generated result tables and the cleaned datase
 
 ---
 
-## Installation and Execution
-
-### 1. Clone the Repository
-
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd Satellite-Solar-Spaceweather-Analytics
-```
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-**macOS / Linux:**
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install Dependencies
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 4. Prepare the Datasets
-
-Ensure that both input files are available in either:
-
-- The repository root directory.
-- The `data/` directory.
-
-The notebook automatically searches its configured data locations.
-
-### 5. Run the Notebook
-
-```bash
-jupyter lab
-```
-
-Open:
-
-` satellite_solar_spaceweather_analytics_FINAL.ipynb `
-
-Run the notebook cells sequentially from beginning to end.
-
----
-
 ## Google Colab Support
 
 The notebook also supports Google Colab execution.
@@ -417,6 +358,7 @@ The project emphasizes evidence-based model selection, reproducibility, and the 
 **Project Domain:** Data Science · Machine Learning · Time-Series Forecasting · Statistical Analysis · Space Weather Analytics
 
 **Primary Tools:** Python · Pandas · NumPy · SciPy · Scikit-learn · Jupyter Notebook
+
 ## Created by:
 Yasmine Ibrahem Mohamed, Salah Ahmed Abdelsabour
 
