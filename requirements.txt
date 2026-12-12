@@ -1,4 +1,9 @@
 numpy
 pandas
+scipy
 scikit-learn
 matplotlib
+seaborn
+openpyxl
+ipython
+jupyterlab
