@@ -1,35 +1,27 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-.Python
 
-# Virtual Environments
+# Virtual Environment
 .venv/
 venv/
 env/
-ENV/
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints/
 
 # Generated Outputs
 figures/
 outputs/
 
-# Raw Datasets
-RAW_Satellite_Power_Panel1_Panel2_May2024.csv
-All_spaceweather_5M.xlsx
-
 # Environment Variables
 .env
 .env.*
-!.env.example
 
-# IDE Settings
+# IDE
 .vscode/
 .idea/
 
-# Operating System Files
+# OS
 .DS_Store
 Thumbs.db
