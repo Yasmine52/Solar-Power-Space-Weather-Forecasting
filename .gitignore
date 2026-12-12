@@ -10,10 +10,6 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Generated Outputs
-figures/
-outputs/
-
 # Environment Variables
 .env
 .env.*
